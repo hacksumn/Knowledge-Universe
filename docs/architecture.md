@@ -1,7 +1,17 @@
 # Architecture
 
-`apps/web/src/data.ts` contains pure deterministic graph construction, domain definitions, concepts and typed relationships. `store.ts` owns UI state with Zustand. `main.tsx` binds the graph to Three.js rendering, camera interactions, search, panels and controls. `styles.css` defines the responsive visual system. Tests exercise graph integrity and data queries independently of WebGL.
+React 19 and TypeScript provide the interface. Vite builds a static application for GitHub Pages. No server or API credentials are required.
 
-ForceGraph owns simulation coordinates and resolves edge endpoints into node objects in place. Helpers accept both string IDs and resolved objects. React does not subscribe to per-tick coordinate updates. Physics settles after 100 ticks; selected neighborhoods limit visible labels. Pinning fixes coordinates until released or reloaded. No database is present in Milestone 1.
+- `curriculum.ts`: typed courses, 72 original lesson records, references, content search, and matching concepts to related lessons.
+- `Academy.tsx`: native-dialog learning library, course navigation, lesson reader, feedback checkpoints, notes, progress, and resumption. First screen on launch.
+- `progress.ts`: versioned local-storage parsing and validation; safe completion rules. Invalid IDs, corrupt JSON and unknown versions are discarded. Storage-denied mode keeps state for the current session and displays the limitation.
+- `data.ts`: original concepts plus course-derived concepts for new fields; deterministic positions and typed relationships. Graph links accept both string endpoints and force-graph-resolved objects.
+- `main.tsx`: graph renderer, camera/search controls, inspector, and library entry points. A local error boundary isolates graph errors so learning can remain available.
+- `store.ts`: Zustand graph UI state. Simulation does not trigger React updates on each tick.
+- `styles.css`, `learning.css`: graph and learning interface styling.
 
-Future: add Fastify services, shared validated schemas, SQLite/Drizzle persistence, then server-side LLM adapters. Durable node IDs, sources, typed relationships, expansion runs and camera bookmarks should remain independent of the renderer. Secrets belong in backend environment variables and must never be exported with graph data. No later milestone is implemented here.
+Progress contains completed lesson IDs, note text keyed by ID, and the last lesson. It is saved on this browser/device only. It does not sync through GitHub or an account. Lesson hash links can reopen a particular lesson on reload. Checkpoint correctness gates completion, but lessons are freely browsable without prerequisites being locked.
+
+Vitest validates pure data and state rules; Playwright tests the real interface using Chromium. Production files are committed separately to `gh-pages`; source and tests stay on `main`.
+
+Future server-backed features should preserve the separation between curriculum/graph data, rendering, and provider reasoning. API secrets must remain server-side, never in graph exports or a VITE_ environment variable.

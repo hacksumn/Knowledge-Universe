@@ -1,9 +1,11 @@
-# Product specification — Milestone 1
+# Knowledge Universe — Learning Edition
 
-Knowledge Universe is a personal technical knowledge explorer. The central interface is an interactive Three.js scene, not a static mind map. Six connected domains cover AI/LLMs, AI agents, data centers, sports betting, prediction models and PCB diagnostics.
+Purpose: help a learner actually understand subjects, practice them, and move into related fields. The 3D universe is one navigation surface; a readable structured curriculum is the primary starting point.
 
-This release implements the 3D prototype: at least 60 meaningful deterministic concepts; six colors; orbit/pan/zoom; node selection and focusing; title/description search; domain filtering; a responsive inspector; relationship context; independently collapsible panels; immersive mode; keyboard navigation; reduced-motion-aware camera transitions; session-only node pinning.
+The library offers 18 introductory paths with four lessons each. Each lesson has concrete teaching, a worked example, an exercise, and a feedback checkpoint. Notes, completion, and resumption persist locally. Learners can jump between the library and a 121-concept graph. A graph concept links to a related course lesson; not every graph label is a standalone full course.
 
-The inspector provides concise educational summaries and curated relationship explanations. Demo links are explicitly unverified. Later milestones, including persistent graph CRUD, provider-backed expansion, generated explanations, research, imports, bookmarks and usage metering, are not authorized in this first pass.
+Categories cover science/math, technology, and people/society. Search covers course and lesson content. Free external resources provide further breadth and depth; they are not embedded or misrepresented as original content. The collection is finite and explicitly foundational.
 
-Data resets on reload. No API keys or paid services are needed.
+Acceptance: open the live app into the library; choose a newly added field; read an actual lesson; answer a checkpoint; save a note; mark complete; reload and resume; move to the next lesson; open a graph concept's curriculum; use the same flows on mobile. Core learning must remain usable without WebGL or persistent browser storage.
+
+This change authorizes curricular functionality and broader content beyond the original Milestone 1 prototype. It does not introduce paid AI services or a backend. Browser-local progress does not sync between computers.

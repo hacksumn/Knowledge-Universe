@@ -1,31 +1,26 @@
-# Progress
+# Learning Edition — v0.2
 
-Milestone 1 implemented. Milestones 2–6 intentionally deferred.
+The original release exposed concept summaries but did not provide a learning curriculum. This release adds a full learning interface and materially broadens the library.
 
-## Automated verification
+## Delivered
 
-Run `npm test` and `npm run build`. Tests verify 61 unique meaningful concepts, all six domains, typed valid endpoints, full graph connectivity, the blueprint's example cross-domain links, case-insensitive title/description search, compatibility with resolved simulation endpoints, and deterministic independent graph construction.
+- 18 four-lesson foundation paths, 72 written lessons, 121 connected graph concepts.
+- Twelve additional fields beyond the original six: math, physics, chemistry, biology, astronomy, Earth/climate science, history, philosophy, psychology, economics, programming, and cybersecurity.
+- Written teaching, objectives, worked examples, exercises, feedback checkpoints, notes, sequential navigation, course progress, and resumption.
+- Search across course descriptions and lesson teaching; category filters.
+- Library appears on launch; graph inspector opens a related course lesson.
+- Local persistence with corrupted-storage recovery and a visible session-only fallback.
+- Usable learning content without WebGL; responsive desktop and mobile layouts; native dialog focus containment and Escape navigation.
+- Free external reference resources. Most URLs were reachable in the environment; the LBNL and CISA sites returned HTTP 403 to automated requests, so accessibility of those two resources could not be confirmed here. Each is a known official resource; cybersecurity also links to accessible OWASP material.
 
-## Browser acceptance checklist — pending manual verification
+## Validation
 
-A supported browser QA tool was unavailable in the build environment. These checks and FPS targets are not claimed as passed:
+`npm test`: graph connectivity and coverage, unique concepts, 72 complete lesson records, valid checkpoint answers, every graph domain mapped to a lesson, search, safe progress parsing, completion gating, and persistence round trips.
 
-- Actual WebGL scene renders; six colored neighborhoods are visible.
-- Orbit, right-drag pan, scroll zoom, focus animation and Home reset work.
-- Select a node, search a title, search summary text, focus a result.
-- Select an edge; inspect its rationale and unverified demo status.
-- Domain filter and reset preserve responsive canvas sizing.
-- Both panels collapse/reopen; immersive view returns correctly.
-- Shortcuts work without interfering with text input.
-- Shift-drag pins and Preferences releases session pins.
-- Reduced motion disables camera transitions.
-- No console errors during ordinary use; resize at desktop and mobile widths.
-- Measure 50–100-node rendering on the target RTX 4060 PC before claiming 60 FPS.
+`npm run test:browser`: actual headless Chromium checks of library navigation, taught content, incorrect and correct answers, completion, note/progress reload, lesson navigation, graph-to-curriculum access, mobile search/layout, empty results, and WebGL/storage fallback. Browser checks record uncaught errors on the main learning flow.
 
-## Remaining milestones
+`npm run build`: TypeScript and production build.
 
-2. Persistent SQLite graph engine and camera bookmarks.
-3. Validated provider-backed concept generation and cost metering.
-4. Technical learning tools, notes and follow-up questions.
-5. Source-backed research and verified relationship evidence.
-6. Measured optimization, import/export, recovery and release validation.
+## Boundaries
+
+These are introductory foundation paths rather than exhaustive degrees. Notes and progress are browser/device-local. The graph's curated relationships are educational connections, not source-verified claims. External references are linked, not copied, and are not claims of endorsement. No AI provider, paid API, graph persistence backend, or cross-device account sync is introduced. GPU FPS targets remain unmeasured on the user's hardware.

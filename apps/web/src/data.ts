@@ -1,4 +1,5 @@
-export const domains = [
+import {courses} from './curriculum';
+const originalDomains = [
  { id:'ai', name:'AI & LLMs', color:'#a495ff', icon:'✧', subtitle:'The architecture of intelligence', topics:[
  ['Transformers','Neural architecture that uses attention to model relationships across a sequence. Unlike recurrent networks, it can process tokens in parallel.'],
  ['Self-Attention','A mechanism that weights other tokens according to their relevance to the current token, building a context-sensitive representation.'],
@@ -73,13 +74,14 @@ export const domains = [
  ['Current Limiting','Restricts supply current during diagnosis to reduce energy delivered into a fault.']
  ]}
 ];
+export const domains = [...originalDomains,...courses.filter(c=>!originalDomains.some(d=>d.id===c.id)).map(c=>({id:c.id,name:c.title,color:c.color,icon:c.icon,subtitle:c.description,topics:[[c.title,c.description],...c.lessons.map(l=>[l.title,l.body[0]])]}))];
 export type Concept = {id:string;title:string;summary:string;domain:string;index:number;x:number;y:number;z:number;fx?:number;fy?:number;fz?:number;pinned?:boolean};
 export type Edge = {source:string|Concept;target:string|Concept;type:'part_of'|'related_to'|'used_by';evidence:'Curated demo';reason:string};
 export const endpoint = (v:string|Concept) => typeof v === 'string' ? v : v.id;
 export function makeGraph() {
  const nodes:Concept[]=[]; const links:Edge[]=[];
  domains.forEach((domain,d)=>{
-  const angle=d/6*Math.PI*2; const cx=Math.cos(angle)*175, cy=Math.sin(angle)*115;
+  const angle=d/domains.length*Math.PI*2; const cx=Math.cos(angle)*340, cy=Math.sin(angle)*240;
   domain.topics.forEach(([title,summary],i)=>{
    const a=i*2.399963; const r=i===0?0:40+Math.sqrt(i)*14;
    nodes.push({id:`${domain.id}-${i}`,title,summary,domain:domain.id,index:i,x:cx+Math.cos(a)*r,y:cy+Math.sin(a)*r,z:Math.sin(i*1.8+d)*65});
@@ -88,6 +90,20 @@ export function makeGraph() {
   });
  });
  const cross:[string,string,string][]=[['ai-7','infra-9','GPU inference runs on accelerator infrastructure; interconnect, power, and cooling constrain deployment.'],['models-1','pcb-8','Bayesian updating can rank fault hypotheses as diagnostic measurements arrive.'],['models-5','betting-6','Calibrated probabilities are necessary for reliable expected-value estimates.'],['agents-2','ai-0','Language models can produce structured tool calls inside an agent system.'],['agents-9','models-1','A decision policy can use Bayesian beliefs to choose its next information-gathering action.'],['infra-8','pcb-8','Reliability analysis and electronic fault isolation both reason about failure modes.'],['models-4','betting-4','Historical strategy evaluation can compare prices to closing benchmarks.'],['ai-4','agents-4','Retrieval systems can supply relevant external memory to an agent.']];
+ cross.push(
+ ['math-0','models-0','Functions, algebra, and rates of change provide tools for expressing and fitting predictive models.'],
+ ['physics-0','infra-0','Energy conservation and heat transfer constrain power and cooling in data centers.'],
+ ['chemistry-0','pcb-0','Material properties, oxidation, and chemical composition affect electronic components and failure mechanisms.'],
+ ['biology-0','chemistry-0','Biological processes depend on molecular bonding, reactions, and chemical energy transfers.'],
+ ['astronomy-0','physics-0','Gravity, motion, and electromagnetic radiation provide physical models for astronomical observations.'],
+ ['earth-0','physics-0','Earth systems involve energy balance, heat transfer, fluid motion, and other physical processes.'],
+ ['history-0','economics-0','Historical study can examine how production, trade, and institutions interact over time.'],
+ ['philosophy-0','agents-0','Logic and ethical reasoning help evaluate assumptions, action constraints, and consequences in agent design.'],
+ ['psychology-0','models-0','Psychological research uses measurement and statistical models; study design shapes valid prediction.'],
+ ['economics-0','betting-0','Market prices, incentives, and uncertainty can be examined using economic concepts.'],
+ ['programming-0','agents-0','Agent applications use programs to execute tools, maintain state, and enforce constraints.'],
+ ['cyber-0','programming-0','Secure software depends on validation, authorization, and careful program behavior.']
+ );
  cross.forEach(([source,target,reason])=>links.push({source,target,type:'related_to',evidence:'Curated demo',reason}));
  return {nodes,links};
 }
