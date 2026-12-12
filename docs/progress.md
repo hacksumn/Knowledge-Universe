@@ -1,26 +1,24 @@
-# Learning Edition — v0.2
-
-The original release exposed concept summaries but did not provide a learning curriculum. This release adds a full learning interface and materially broadens the library.
+# Expanded Learning Edition — v0.3
 
 ## Delivered
 
-- 18 four-lesson foundation paths, 72 written lessons, 121 connected graph concepts.
-- Twelve additional fields beyond the original six: math, physics, chemistry, biology, astronomy, Earth/climate science, history, philosophy, psychology, economics, programming, and cybersecurity.
-- Written teaching, objectives, worked examples, exercises, feedback checkpoints, notes, sequential navigation, course progress, and resumption.
-- Search across course descriptions and lesson teaching; category filters.
-- Library appears on launch; graph inspector opens a related course lesson.
-- Local persistence with corrupted-storage recovery and a visible session-only fallback.
-- Usable learning content without WebGL; responsive desktop and mobile layouts; native dialog focus containment and Escape navigation.
-- Free external reference resources. Most URLs were reachable in the environment; the LBNL and CISA sites returned HTTP 403 to automated requests, so accessibility of those two resources could not be confirmed here. Each is a known official resource; cybersecurity also links to accessible OWASP material.
+The library has grown from 18 fields / 72 lessons to **54 fields / 216 lessons**, with 301 graph concepts. The original 72 lesson IDs are retained, preserving their saved progress and notes.
+
+- Thirty-six additional fields include statistics, finance, accounting, management, entrepreneurship, marketing, writing, linguistics, literature, visual art, design, music, film, architecture, archaeology, anthropology, sociology, political science, law, geography, oceanography, meteorology, environmental science, materials, mechanical/civil/electrical engineering, robotics, energy systems, agriculture, nutrition, public health, neuroscience, astronautics, logistics, and communication.
+- The 144 new lessons have specific objectives, worked examples, exercises, and feedback checkpoints around stored open readings. Source snapshots contain over 140,000 words, with exact revisions, history links, and CC BY-SA 4.0 attribution. Reading is selected, not independently fact-checked research; source links provide context.
+- Eight subject families, searchable full lesson content, and incremental course-card loading keep the catalog navigable.
+- The graph overview renders field hubs; selecting a field reveals its concept neighborhood. All 301 concepts remain in the data without requiring simultaneous rendering.
+- Longer source reading expands inside the app. Existing notes, completion rules, local-only persistence, keyboard behavior, and mobile layouts remain available.
+- Stable vendor, renderer, and reading chunks improve cache reuse across deployments.
 
 ## Validation
 
-`npm test`: graph connectivity and coverage, unique concepts, 72 complete lesson records, valid checkpoint answers, every graph domain mapped to a lesson, search, safe progress parsing, completion gating, and persistence round trips.
+`npm test` checks catalog counts, source attribution, substantive lesson content, more than triple the original teaching word count, compatibility with earlier progress, graph connectivity, every concept's course route, search, completion rules and persistence parsing.
 
-`npm run test:browser`: actual headless Chromium checks of library navigation, taught content, incorrect and correct answers, completion, note/progress reload, lesson navigation, graph-to-curriculum access, mobile search/layout, empty results, and WebGL/storage fallback. Browser checks record uncaught errors on the main learning flow.
+`npm run test:browser` tests normal learning flows, note/progress reload, mobile layout, graph-to-curriculum navigation, storage/WebGL fallbacks, subject-family browsing, incremental catalog loading, in-app source reading and credit, and completion of a newly added lesson.
 
-`npm run build`: TypeScript and production build.
+`npm run build` checks TypeScript and generates the production bundle.
 
 ## Boundaries
 
-These are introductory foundation paths rather than exhaustive degrees. Notes and progress are browser/device-local. The graph's curated relationships are educational connections, not source-verified claims. External references are linked, not copied, and are not claims of endorsement. No AI provider, paid API, graph persistence backend, or cross-device account sync is introduced. GPU FPS targets remain unmeasured on the user's hardware.
+All paths are introductory. Encyclopedic source passages are attributed and selected, not claimed as original project writing or expert-vetted research. No paid AI calls, backend accounts, or cross-device progress sync are added. General medical, legal, financial, and engineering content is educational rather than individualized professional guidance. External reference URLs can have their own access restrictions. See open-reading-license.md for reuse requirements.

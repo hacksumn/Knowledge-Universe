@@ -1,4 +1,5 @@
 import {courses} from './curriculum';
+import {familyForCourse,subjectFamilies} from './subject-families';
 const originalDomains = [
  { id:'ai', name:'AI & LLMs', color:'#a495ff', icon:'✧', subtitle:'The architecture of intelligence', topics:[
  ['Transformers','Neural architecture that uses attention to model relationships across a sequence. Unlike recurrent networks, it can process tokens in parallel.'],
@@ -104,6 +105,9 @@ export function makeGraph() {
  ['programming-0','agents-0','Agent applications use programs to execute tools, maintain state, and enforce constraints.'],
  ['cyber-0','programming-0','Secure software depends on validation, authorization, and careful program behavior.']
  );
+ const anchors:Record<string,string>={math:'math',science:'physics',technology:'programming',engineering:'infra',society:'history',arts:'philosophy',business:'economics',living:'biology'};
+ for(const d of domains){const id=d.id+'-0';if(!cross.some(([a,b])=>a===id||b===id)){
+ const family=familyForCourse(d.id),anchor=anchors[family];if(anchor&&anchor!==d.id)cross.push([id,anchor+'-0',`Study route: ${d.name} can be explored alongside ${domains.find(x=>x.id===anchor)?.name} in the wider ${subjectFamilies.find(f=>f.id===family)?.title} neighborhood. This is a suggested learning connection, not a prerequisite claim.`]);}}
  cross.forEach(([source,target,reason])=>links.push({source,target,type:'related_to',evidence:'Curated demo',reason}));
  return {nodes,links};
 }

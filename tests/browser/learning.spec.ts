@@ -4,13 +4,16 @@ test('library teaches, checks answers, saves notes, and survives reload',async({
  await page.goto('./');
  const dialog=page.getByRole('dialog',{name:'Learning library'});
  await expect(dialog).toBeVisible();
+ await expect(dialog).toHaveCSS('position','fixed');
+ await expect(page.locator('.family-directory')).toHaveCSS('display','grid');
  await expect(dialog.getByRole('heading',{name:'Where will your curiosity take you?'})).toBeVisible();
- await expect(dialog.locator('.course-card')).toHaveCount(18);
+ await expect(dialog.locator('.course-card')).toHaveCount(12);
  await page.screenshot({path:'test-results/library-desktop.png'});
  const search=page.getByRole('textbox',{name:'Search learning library'});
  await search.fill('mathematics');
- await expect(dialog.locator('.course-card')).toHaveCount(1);
- await dialog.getByRole('button',{name:'Start course',exact:true}).click();
+ const mathCard=dialog.locator('.course-card').filter({has:page.getByRole('heading',{name:'Mathematics',exact:true})});
+ await expect(mathCard).toBeVisible();
+ await mathCard.getByRole('button',{name:'Start course',exact:true}).click();
  await expect(dialog.getByRole('heading',{name:'Algebra as a balance',exact:true})).toBeVisible();
  await expect(dialog.getByRole('heading',{name:'Worked example',exact:true})).toBeVisible();
  await page.screenshot({path:'test-results/lesson-desktop.png'});
@@ -34,24 +37,26 @@ test('library teaches, checks answers, saves notes, and survives reload',async({
  await expect(page.getByRole('heading',{name:'Functions and graphs',exact:true})).toBeVisible();
  await expect(page.getByRole('link',{name:'OpenStax — Precalculus 2e'})).toHaveAttribute('href','https://openstax.org/details/books/precalculus-2e');
  await page.getByRole('button',{name:'All learning paths',exact:true}).first().click();
- await expect(page.locator('.academy-total')).toHaveText('1 / 72 complete');
+ await expect(page.locator('.academy-total')).toHaveText('1 / 216 complete');
  expect(errors).toEqual([]);
 });
 test('the graph opens curriculum rather than stopping at a summary',async({page})=>{
  await page.goto('./');
  await page.getByRole('button',{name:'Explore universe',exact:true}).click();
  await expect(page.getByRole('dialog',{name:'Learning library'})).not.toBeVisible();
+ await page.getByRole('textbox',{name:'Search concepts',exact:true}).fill('Transformers');
+ await page.locator('.search-results').getByRole('button').first().click();
  await page.getByRole('button',{name:'Open curriculum',exact:true}).click();
  await expect(page.getByRole('heading',{name:'Attention and transformers',exact:true})).toBeVisible();
  await page.getByRole('button',{name:'Explore this field in 3D',exact:true}).click();
  await expect(page.getByRole('dialog')).not.toBeVisible();
  await page.locator('.learn-nav').click();
- await expect(page.locator('.course-card')).toHaveCount(18);
+ await expect(page.locator('.course-card')).toHaveCount(12);
 });
 test('mobile library and new fields have readable lessons without horizontal overflow',async({page})=>{
  await page.setViewportSize({width:390,height:844});await page.goto('./');
  await page.getByRole('textbox',{name:'Search learning library'}).fill('cybersecurity');
- await page.getByRole('button',{name:'Start course',exact:true}).click();
+ await page.locator('.course-card').filter({has:page.getByRole('heading',{name:'Cybersecurity',exact:true})}).getByRole('button',{name:'Start course',exact:true}).click();
  await expect(page.getByRole('heading',{name:'Threat models and security goals',exact:true})).toBeVisible();
  await expect(page.getByRole('heading',{name:'Try it yourself',exact:true})).toBeVisible();
  expect(await page.locator('.academy').evaluate(el=>el.scrollWidth<=window.innerWidth)).toBe(true);
@@ -59,7 +64,7 @@ test('mobile library and new fields have readable lessons without horizontal ove
  await page.locator('.mobile-library-back').click();await page.getByRole('textbox',{name:'Search learning library'}).fill('no-course-here');
  await expect(page.getByText('No course matches this search yet.',{exact:true})).toBeVisible();
  await page.getByRole('button',{name:'Show all courses',exact:true}).click();
- await expect(page.locator('.course-card')).toHaveCount(18);
+ await expect(page.locator('.course-card')).toHaveCount(12);
 });
 test('learning works when WebGL and persistent storage are unavailable',async({page})=>{
  await page.addInitScript(()=>{const original=HTMLCanvasElement.prototype.getContext;HTMLCanvasElement.prototype.getContext=function(this:HTMLCanvasElement,type:string,...args:any[]){if(type==='webgl2')return null;return original.call(this,type,...args);} as typeof original;Object.defineProperty(window,'localStorage',{get(){throw new Error('Storage blocked');}});});
@@ -68,4 +73,31 @@ test('learning works when WebGL and persistent storage are unavailable',async({p
  await expect(page.getByText('Browser storage is unavailable.',{exact:false})).toBeVisible();
  await page.locator('#lesson-notes').fill('Motion depends on the reference frame.');
  await expect(page.locator('#lesson-notes')).toHaveValue('Motion depends on the reference frame.');
+});
+
+test('expanded subject families, in-app readings, source credit, and checkpoints work',async({page})=>{
+ await page.goto('./');
+ await expect(page.getByRole('status').filter({hasText:'54 learning paths'})).toBeVisible();
+ await expect(page.locator('.course-card')).toHaveCount(12);
+ await page.getByRole('button',{name:'Show more fields',exact:true}).click();
+ await expect(page.locator('.course-card')).toHaveCount(24);
+ await page.locator('.family-directory').getByRole('button',{name:'Arts, language & expression',exact:false}).click();
+ await expect(page.locator('.course-card')).toHaveCount(8);
+ await page.getByRole('textbox',{name:'Search learning library'}).fill('linguistics');
+ await page.locator('.course-card').filter({has:page.getByRole('heading',{name:'Linguistics & Language',exact:true})}).getByRole('button',{name:'Start course',exact:true}).click();
+ await expect(page.getByRole('heading',{name:'Speech as a physical signal',exact:true})).toBeVisible();
+ await expect(page.locator('.reading-credit')).toContainText('Wikipedia contributors');
+ await page.locator('.lesson-article').evaluate(el=>el.scrollTop=0);
+ await page.screenshot({path:'test-results/attributed-lesson.png'});
+ await expect(page.locator('.reading-credit').getByRole('link',{name:'CC BY-SA 4.0'})).toHaveAttribute('href','https://creativecommons.org/licenses/by-sa/4.0/');
+ await page.locator('.extended-reading summary').click();
+ expect(await page.locator('.extended-reading').evaluate(el=>el.hasAttribute('open'))).toBe(true);
+ expect((await page.locator('.extended-reading').innerText()).length).toBeGreaterThan(500);
+ await page.getByLabel('Physical production, transmission, and perception of speech',{exact:true}).check();
+ await page.getByRole('button',{name:'Check answer',exact:true}).click();
+ await page.getByRole('button',{name:'Mark complete',exact:true}).click();
+ await expect(page.getByText('Lesson completed',{exact:true})).toBeVisible();
+ await page.reload();await expect(page.getByText('Lesson completed',{exact:true})).toBeVisible();
+ await page.getByRole('button',{name:'Explore this field in 3D',exact:true}).click();
+ await expect(page.getByRole('heading',{name:'Linguistics & Language',exact:true})).toBeVisible();
 });
