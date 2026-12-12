@@ -1,7 +1,7 @@
 import {test,expect} from '@playwright/test';
 test('library teaches, checks answers, saves notes, and survives reload',async({page})=>{
  const errors:string[]=[];page.on('pageerror',e=>errors.push(e.message));
- await page.goto('/');
+ await page.goto('./');
  const dialog=page.getByRole('dialog',{name:'Learning library'});
  await expect(dialog).toBeVisible();
  await expect(dialog.getByRole('heading',{name:'Where will your curiosity take you?'})).toBeVisible();
@@ -38,7 +38,7 @@ test('library teaches, checks answers, saves notes, and survives reload',async({
  expect(errors).toEqual([]);
 });
 test('the graph opens curriculum rather than stopping at a summary',async({page})=>{
- await page.goto('/');
+ await page.goto('./');
  await page.getByRole('button',{name:'Explore universe',exact:true}).click();
  await expect(page.getByRole('dialog',{name:'Learning library'})).not.toBeVisible();
  await page.getByRole('button',{name:'Open curriculum',exact:true}).click();
@@ -49,7 +49,7 @@ test('the graph opens curriculum rather than stopping at a summary',async({page}
  await expect(page.locator('.course-card')).toHaveCount(18);
 });
 test('mobile library and new fields have readable lessons without horizontal overflow',async({page})=>{
- await page.setViewportSize({width:390,height:844});await page.goto('/');
+ await page.setViewportSize({width:390,height:844});await page.goto('./');
  await page.getByRole('textbox',{name:'Search learning library'}).fill('cybersecurity');
  await page.getByRole('button',{name:'Start course',exact:true}).click();
  await expect(page.getByRole('heading',{name:'Threat models and security goals',exact:true})).toBeVisible();
@@ -63,7 +63,7 @@ test('mobile library and new fields have readable lessons without horizontal ove
 });
 test('learning works when WebGL and persistent storage are unavailable',async({page})=>{
  await page.addInitScript(()=>{const original=HTMLCanvasElement.prototype.getContext;HTMLCanvasElement.prototype.getContext=function(this:HTMLCanvasElement,type:string,...args:any[]){if(type==='webgl2')return null;return original.call(this,type,...args);} as typeof original;Object.defineProperty(window,'localStorage',{get(){throw new Error('Storage blocked');}});});
- await page.goto('/#learn/physics-lesson-1');
+ await page.goto('./#learn/physics-lesson-1');
  await expect(page.getByRole('heading',{name:'Motion and reference frames',exact:true})).toBeVisible();
  await expect(page.getByText('Browser storage is unavailable.',{exact:false})).toBeVisible();
  await page.locator('#lesson-notes').fill('Motion depends on the reference frame.');
