@@ -1,5 +1,13 @@
 # Knowledge Universe
 
+## Hosted application
+
+This static application is configured for GitHub Pages at https://hacksumn.github.io/Knowledge-Universe/.
+Deployment uses the generated files on the `gh-pages` branch, served from its root. Source code remains on `main`.
+Relative asset paths allow the production bundle to load from the repository's URL prefix.
+To publish an update, run the tests and production build, then commit the contents of `dist/` (plus an empty `.nojekyll` file) to `gh-pages`. Updating `main` alone does not publish a new build.
+No API key, paid backend, or custom domain is required for this release.
+
 Milestone 1 of the supplied product blueprint: a real WebGL 2 knowledge explorer built with React 19, TypeScript, Vite, Zustand, Three.js and react-force-graph-3d.
 
 ## Run locally
